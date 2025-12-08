@@ -40,10 +40,7 @@ st.title("Visualisasi Data")
 if "data" not in st.session_state:
     st.session_state.data = None
 
-# ========================
 #  DEFINISI KOLOM
-# ========================
-
 numerical_features = [
     "Age",
     "Average Glucose Level",
@@ -70,10 +67,7 @@ categorical_mappings = {
     "Smoking Status": {0: "Non-smoker", 1: "Formerly Smoked", 2: "Currently Smokes"},
     "Alcohol Intake": {0: "Never", 1: "Rarely", 2: "Social Drinker", 3: "Frequently Drinker"},
 }
-
-# ========================
 #  MAIN TABS
-# ========================
 if st.session_state.data is not None:
 
     tab1, tab2, tab3, tab4 = st.tabs([
@@ -82,10 +76,7 @@ if st.session_state.data is not None:
         "Visualisasi Numerikal",
         "Numerikal vs Kategorikal"
     ])
-
-    # =====================================================
     #   TAB 1 — VISUALISASI UMUM NUMERIK
-    # =====================================================
     with tab1:
         st.subheader("Visualisasi Data Numerik")
 
@@ -114,9 +105,7 @@ if st.session_state.data is not None:
                 ax.set_title(f"{chart_type} — {x_axis} vs {y_axis}")
                 st.pyplot(fig)
 
-    # =====================================================
     #   TAB 2 — VISUALISASI KATEGORIKAL
-    # =====================================================
     with tab2:
         st.subheader("Visualisasi Fitur Kategorikal")
 
@@ -161,9 +150,7 @@ if st.session_state.data is not None:
 
             st.pyplot(fig)
 
-    # =====================================================
     #   TAB 3 — VISUALISASI NUMERIK
-    # =====================================================
     with tab3:
         st.subheader("Visualisasi Data Numerik")
 
@@ -197,9 +184,7 @@ if st.session_state.data is not None:
 
             st.pyplot(fig)
 
-    # =====================================================
     #   TAB 4 — NUMERIK VS KATEGORIKAL
-    # =====================================================
     with tab4:
         st.subheader("Numerikal vs Kategorikal")
 

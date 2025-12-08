@@ -82,6 +82,12 @@ if st.session_state.data is not None:
         # Deteksi Outliers untuk kolom numerik
         st.subheader("Deteksi Outliers")
         numeric_cols = st.session_state.data.select_dtypes(include=[np.number]).columns
+        numeric_cols = st.session_state.data.select_dtypes(include=[np.number]).columns.tolist()
+
+        # Hilangkan kolom kategorikal biner (0/1)
+        to_remove = ["Hypertension"]
+
+        numeric_cols = [col for col in numeric_cols if col not in to_remove]
         selected_col = st.selectbox("Pilih Kolom untuk Deteksi Outliers", numeric_cols)
         
         if st.button("Deteksi Outliers"):
@@ -139,16 +145,6 @@ if st.session_state.data is not None:
         st.write("")
         st.write("")
         st.write("")
-        
-        # # Reset Data
-        # if st.button("Reset Data ke Kondisi Awal"):
-        #     if uploaded_file is not None:
-        #         if uploaded_file.name.endswith(".csv"):
-        #             st.session_state.data = pd.read_csv(uploaded_file)
-        #         else:
-        #             st.session_state.data = pd.read_excel(uploaded_file)
-        #         st.write("Data telah direset ke kondisi awal")
-        #         st.dataframe(st.session_state.data)
 
     with tab3:
         st.subheader("Split numeric dan categoric")
@@ -164,6 +160,14 @@ if st.session_state.data is not None:
                 else:
                     categorical_features.append(i)
             
+            # Paksa kolom tertentu dianggap kategorikal
+            forced_categorical = ["Hypertension"]
+            for col_force in forced_categorical:
+                if col_force in numerical_features:
+                     numerical_features.remove(col_force)
+                if col_force not in categorical_features:
+                     categorical_features.append(col_force)
+
             st.session_state.numerical_features = numerical_features
             st.session_state.categorical_features = categorical_features
             

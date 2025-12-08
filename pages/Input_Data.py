@@ -117,13 +117,3 @@ elif st.session_state.data is not None:
         st.write("Informasi Data:")
         st.write(f"Jumlah Baris: {st.session_state.data.shape[0]}")
         st.write(f"Jumlah Kolom: {st.session_state.data.shape[1]}")
-
-
-# # Tombol untuk menghapus data
-# if st.session_state.data is not None:
-#     if st.button("Hapus"):
-#         st.session_state.data = None
-#         st.session_state.uploaded_file_name = None
-#         st.session_state.file_type = None
-#         st.session_state.show = False
-#         st.success("Data berhasil dihapus")
