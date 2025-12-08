@@ -62,4 +62,4 @@ Aplikasi prediksi risiko stroke berbasis Classification (Logistic Regression) de
 
 st.text("")
 if st.button("🔍 Mulai Analisis"):
-    st.switch_page("pages/Input data.py")
+    st.switch_page("pages/Input_Data.py")
