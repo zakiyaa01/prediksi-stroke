@@ -59,8 +59,6 @@ selected_features = [
     'Hypertension'
 ]
 
-
-
 if "model" not in st.session_state:
   st.session_state.model = None
 
